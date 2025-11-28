@@ -1,0 +1,46 @@
+{
+    // Launch both API-Demo (Swagger) and API-Demo-Frontend (index.html) together
+    "version": "0.2.0",
+    "compounds": [
+        {
+            "name": "Launch API-Demo and Frontend",
+            "configurations": ["Launch API-Demo", "Launch API-Demo-Frontend"]
+        }
+    ],
+    "configurations": [
+        {
+            "name": "Launch API-Demo",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/API-Demo/bin/Debug/net8.0/API-Demo.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/API-Demo",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": ".*http://localhost:.*"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        {
+            "name": "Launch API-Demo-Frontend",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${workspaceFolder}/API-Demo-Frontend/bin/Debug/net9.0/API-Demo-Frontend.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/API-Demo-Frontend",
+            "stopAtEntry": false,
+            "serverReadyAction": {
+                "action": "openExternally",
+                "pattern": ".*http://localhost:.*"
+            },
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        }
+    ]
+}
